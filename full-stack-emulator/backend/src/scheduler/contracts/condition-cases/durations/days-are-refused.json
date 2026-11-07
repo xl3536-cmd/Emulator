@@ -1,0 +1,5 @@
+{
+  "id": "days-are-refused",
+  "input": "5d",
+  "expect": "error"
+}

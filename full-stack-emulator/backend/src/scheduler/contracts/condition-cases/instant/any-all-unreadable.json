@@ -1,0 +1,21 @@
+{
+  "id": "any-all-unreadable",
+  "why": "",
+  "condition": {
+    "any": [
+      {
+        "sensor": "T1",
+        "above": 50
+      },
+      {
+        "sensor": "T2",
+        "below": 20
+      }
+    ]
+  },
+  "readings": {
+    "T1": null,
+    "T2": null
+  },
+  "expect": "unreadable"
+}

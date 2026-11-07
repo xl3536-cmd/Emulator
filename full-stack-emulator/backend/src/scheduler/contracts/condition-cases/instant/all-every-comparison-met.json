@@ -1,0 +1,21 @@
+{
+  "id": "all-every-comparison-met",
+  "why": "",
+  "condition": {
+    "all": [
+      {
+        "sensor": "T1",
+        "above": 50
+      },
+      {
+        "sensor": "T2",
+        "below": 20
+      }
+    ]
+  },
+  "readings": {
+    "T1": 51.0,
+    "T2": 19.0
+  },
+  "expect": "met"
+}

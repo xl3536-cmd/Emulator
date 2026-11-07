@@ -1,0 +1,5 @@
+{
+  "id": "decimal-seconds",
+  "input": "1.5s",
+  "expect_seconds": 1.5
+}

@@ -1,0 +1,46 @@
+{
+  "id": "not-met-resets-dwell",
+  "why": "the clock restarts at 120",
+  "condition": {
+    "all": [
+      {
+        "sensor": "T12",
+        "above": 50
+      }
+    ]
+  },
+  "dwell": "90s",
+  "samples": [
+    [
+      0,
+      {
+        "T12": 51
+      }
+    ],
+    [
+      60,
+      {
+        "T12": 49
+      }
+    ],
+    [
+      120,
+      {
+        "T12": 51
+      }
+    ],
+    [
+      180,
+      {
+        "T12": 51
+      }
+    ],
+    [
+      240,
+      {
+        "T12": 51
+      }
+    ]
+  ],
+  "expect_met_at": 240
+}

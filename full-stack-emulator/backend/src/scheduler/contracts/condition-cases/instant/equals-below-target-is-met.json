@@ -1,0 +1,17 @@
+{
+  "id": "equals-below-target-is-met",
+  "why": "the tolerance applies on both sides",
+  "condition": {
+    "all": [
+      {
+        "sensor": "T7",
+        "equals": 45,
+        "tolerance": 0.5
+      }
+    ]
+  },
+  "readings": {
+    "T7": 44.6
+  },
+  "expect": "met"
+}

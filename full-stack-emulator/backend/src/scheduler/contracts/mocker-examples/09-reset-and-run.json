@@ -1,0 +1,94 @@
+{
+  "name": "09-reset-and-run",
+  "describes": "Reset sets the starting commands and empties recorded values. It is refused while a run is active.",
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/reset",
+        "role": "test",
+        "body": {
+          "commands": {
+            "cm.1.cl_setpoint_command": 45.0,
+            "arctic.1.unit_onoff": 1
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/cm/1/read",
+        "role": "controller",
+        "body": {
+          "object_id": "analog-value,1"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "value": 45.0
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/run/start",
+        "role": "test",
+        "body": {
+          "run_id": "run-43"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/reset",
+        "role": "test",
+        "body": {}
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "ok": false,
+          "error": "run-active",
+          "active_run": "run-43"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/run/end",
+        "role": "test",
+        "body": {
+          "run_id": "run-43"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "run": {
+            "run_id": null,
+            "started_at": null
+          }
+        }
+      }
+    }
+  ]
+}

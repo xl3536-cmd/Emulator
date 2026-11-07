@@ -1,0 +1,104 @@
+{
+  "name": "06-writes-log",
+  "describes": "The emulator's wire-check evidence. Every Controller write, delivered or not, numbered, with the boot id. A gap must fail the step.",
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/run/start",
+        "role": "test",
+        "body": {
+          "run_id": "run-42"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "run": {
+            "run_id": "run-42",
+            "started_at": "<any>"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/cm/1/write",
+        "role": "controller",
+        "body": {
+          "object_id": "binary-value,7",
+          "value": "active",
+          "priority": 1
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "seq": 1
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/v1/writes",
+        "role": "emulator",
+        "query": {
+          "since": "0"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "contract": 1,
+          "boot_id": "<any>",
+          "oldest_seq": 1,
+          "next_seq": 2,
+          "gap": false,
+          "gap_reason": null,
+          "writes": [
+            {
+              "seq": 1,
+              "t_wall": "<any>",
+              "t_mono": "<any>",
+              "run_id": "run-42",
+              "family": "climate_master",
+              "device_id": 1,
+              "key": "cm.1.mc_switch",
+              "point": "mc_switch",
+              "value": true,
+              "raw": "active",
+              "priority": 1,
+              "delivered": true,
+              "fault": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/v1/writes",
+        "role": "emulator",
+        "query": {
+          "since": "1",
+          "boot_id": "00000000"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "gap": true,
+          "gap_reason": "boot_id changed",
+          "writes": []
+        }
+      }
+    }
+  ]
+}

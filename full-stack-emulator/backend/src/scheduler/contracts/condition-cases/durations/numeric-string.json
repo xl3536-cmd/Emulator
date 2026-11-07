@@ -1,0 +1,5 @@
+{
+  "id": "numeric-string",
+  "input": "90",
+  "expect_seconds": 90.0
+}

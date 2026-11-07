@@ -1,0 +1,16 @@
+{
+  "id": "numeric-string-is-read",
+  "why": "a CSV cell holding a number is a number",
+  "condition": {
+    "all": [
+      {
+        "sensor": "T12",
+        "above": 50
+      }
+    ]
+  },
+  "readings": {
+    "T12": "50.5"
+  },
+  "expect": "met"
+}

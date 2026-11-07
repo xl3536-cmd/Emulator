@@ -1,0 +1,16 @@
+{
+  "id": "text-is-unreadable",
+  "why": "",
+  "condition": {
+    "all": [
+      {
+        "sensor": "T12",
+        "above": 50
+      }
+    ]
+  },
+  "readings": {
+    "T12": "n/a"
+  },
+  "expect": "unreadable"
+}

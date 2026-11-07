@@ -1,0 +1,5 @@
+{
+  "id": "suffix-ignores-case",
+  "input": "5MIN",
+  "expect_seconds": 300.0
+}

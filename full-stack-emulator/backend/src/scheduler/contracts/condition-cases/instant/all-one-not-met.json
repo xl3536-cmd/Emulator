@@ -1,0 +1,21 @@
+{
+  "id": "all-one-not-met",
+  "why": "",
+  "condition": {
+    "all": [
+      {
+        "sensor": "T1",
+        "above": 50
+      },
+      {
+        "sensor": "T2",
+        "below": 20
+      }
+    ]
+  },
+  "readings": {
+    "T1": 51.0,
+    "T2": 21.0
+  },
+  "expect": "not_met"
+}

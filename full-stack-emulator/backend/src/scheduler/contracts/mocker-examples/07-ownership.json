@@ -1,0 +1,70 @@
+{
+  "name": "07-ownership",
+  "describes": "One writer per point. The emulator cannot set a command; Controller cannot write a recorded value.",
+  "steps": [
+    {
+      "request": {
+        "method": "PUT",
+        "path": "/v1/measured",
+        "role": "emulator",
+        "body": {
+          "valid_for_s": 30,
+          "values": {
+            "cm.1.mc_switch": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "applied": [],
+          "rejected": [
+            {
+              "key": "cm.1.mc_switch",
+              "reason": "command point; only measured points can be pushed"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/cm/1/write",
+        "role": "controller",
+        "body": {
+          "object_id": "analog-value,34",
+          "value": 1.0
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "ok": false,
+          "error": "ownership",
+          "point": "cm.1.lwt_load",
+          "point_class": "measured"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/cm/1/write",
+        "role": "emulator",
+        "body": {
+          "object_id": "binary-value,7",
+          "value": "active"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "ok": false,
+          "error": "role"
+        }
+      }
+    }
+  ]
+}

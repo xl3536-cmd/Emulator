@@ -1,0 +1,40 @@
+{
+  "id": "dwell-starts-at-first-met-sample",
+  "why": "held from 30, not from the step start",
+  "condition": {
+    "all": [
+      {
+        "sensor": "T12",
+        "above": 50
+      }
+    ]
+  },
+  "dwell": "90s",
+  "samples": [
+    [
+      0,
+      {
+        "T12": 49
+      }
+    ],
+    [
+      30,
+      {
+        "T12": 51
+      }
+    ],
+    [
+      90,
+      {
+        "T12": 51
+      }
+    ],
+    [
+      120,
+      {
+        "T12": 51
+      }
+    ]
+  ],
+  "expect_met_at": 120
+}

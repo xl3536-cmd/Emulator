@@ -1,0 +1,5 @@
+{
+  "id": "zero-is-refused",
+  "input": "0",
+  "expect": "error"
+}

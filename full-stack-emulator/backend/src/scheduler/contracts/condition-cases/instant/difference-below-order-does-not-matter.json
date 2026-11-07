@@ -1,0 +1,20 @@
+{
+  "id": "difference-below-order-does-not-matter",
+  "why": "the difference is absolute",
+  "condition": {
+    "all": [
+      {
+        "sensors": [
+          "T5",
+          "T6"
+        ],
+        "difference_below": 0.5
+      }
+    ]
+  },
+  "readings": {
+    "T5": 40.3,
+    "T6": 40.0
+  },
+  "expect": "met"
+}

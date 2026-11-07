@@ -1,0 +1,16 @@
+{
+  "id": "below-less-is-met",
+  "why": "below is strict",
+  "condition": {
+    "all": [
+      {
+        "sensor": "T3",
+        "below": 20
+      }
+    ]
+  },
+  "readings": {
+    "T3": 19.9
+  },
+  "expect": "met"
+}

@@ -1,0 +1,5 @@
+{
+  "id": "negative-is-refused",
+  "input": "-5s",
+  "expect": "error"
+}

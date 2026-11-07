@@ -1,0 +1,46 @@
+{
+  "id": "unreadable-resets-dwell",
+  "why": "an unreadable sample resets like a miss",
+  "condition": {
+    "all": [
+      {
+        "sensor": "T12",
+        "above": 50
+      }
+    ]
+  },
+  "dwell": "90s",
+  "samples": [
+    [
+      0,
+      {
+        "T12": 51
+      }
+    ],
+    [
+      60,
+      {
+        "T12": null
+      }
+    ],
+    [
+      120,
+      {
+        "T12": 51
+      }
+    ],
+    [
+      180,
+      {
+        "T12": 51
+      }
+    ],
+    [
+      240,
+      {
+        "T12": 51
+      }
+    ]
+  ],
+  "expect_met_at": 240
+}

@@ -1,0 +1,20 @@
+{
+  "id": "difference-below-at-edge-is-not-met",
+  "why": "difference_below is strict",
+  "condition": {
+    "all": [
+      {
+        "sensors": [
+          "T5",
+          "T6"
+        ],
+        "difference_below": 0.5
+      }
+    ]
+  },
+  "readings": {
+    "T5": 40.0,
+    "T6": 40.5
+  },
+  "expect": "not_met"
+}

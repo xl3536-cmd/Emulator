@@ -1,0 +1,5 @@
+{
+  "id": "one-week-is-allowed",
+  "input": "168h",
+  "expect_seconds": 604800.0
+}

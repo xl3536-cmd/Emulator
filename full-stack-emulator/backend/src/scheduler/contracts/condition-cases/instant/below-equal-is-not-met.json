@@ -1,0 +1,16 @@
+{
+  "id": "below-equal-is-not-met",
+  "why": "below is strict: 20.0 is not below 20",
+  "condition": {
+    "all": [
+      {
+        "sensor": "T3",
+        "below": 20
+      }
+    ]
+  },
+  "readings": {
+    "T3": 20.0
+  },
+  "expect": "not_met"
+}

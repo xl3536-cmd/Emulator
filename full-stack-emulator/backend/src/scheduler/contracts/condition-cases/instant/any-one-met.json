@@ -1,0 +1,21 @@
+{
+  "id": "any-one-met",
+  "why": "",
+  "condition": {
+    "any": [
+      {
+        "sensor": "T1",
+        "above": 50
+      },
+      {
+        "sensor": "T2",
+        "below": 20
+      }
+    ]
+  },
+  "readings": {
+    "T1": 49.0,
+    "T2": 19.0
+  },
+  "expect": "met"
+}

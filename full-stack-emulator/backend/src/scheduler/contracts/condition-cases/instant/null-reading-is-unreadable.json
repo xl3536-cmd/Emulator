@@ -1,0 +1,16 @@
+{
+  "id": "null-reading-is-unreadable",
+  "why": "a failed read is never 0",
+  "condition": {
+    "all": [
+      {
+        "sensor": "T12",
+        "above": 50
+      }
+    ]
+  },
+  "readings": {
+    "T12": null
+  },
+  "expect": "unreadable"
+}

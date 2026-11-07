@@ -1,0 +1,14 @@
+{
+  "id": "missing-reading-is-unreadable",
+  "why": "a sensor with no reading at all",
+  "condition": {
+    "all": [
+      {
+        "sensor": "T12",
+        "above": 50
+      }
+    ]
+  },
+  "readings": {},
+  "expect": "unreadable"
+}

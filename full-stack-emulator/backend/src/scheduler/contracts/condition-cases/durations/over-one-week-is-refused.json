@@ -1,0 +1,5 @@
+{
+  "id": "over-one-week-is-refused",
+  "input": "169h",
+  "expect": "error"
+}

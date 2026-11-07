@@ -1,0 +1,41 @@
+{
+  "id": "any-dwell-survives-switching-sensor",
+  "why": "dwell belongs to the whole condition, not to one comparison",
+  "condition": {
+    "any": [
+      {
+        "sensor": "T1",
+        "above": 50
+      },
+      {
+        "sensor": "T2",
+        "above": 50
+      }
+    ]
+  },
+  "dwell": "90s",
+  "samples": [
+    [
+      0,
+      {
+        "T1": 51,
+        "T2": 49
+      }
+    ],
+    [
+      60,
+      {
+        "T1": 49,
+        "T2": 51
+      }
+    ],
+    [
+      120,
+      {
+        "T1": 49,
+        "T2": 51
+      }
+    ]
+  ],
+  "expect_met_at": 120
+}

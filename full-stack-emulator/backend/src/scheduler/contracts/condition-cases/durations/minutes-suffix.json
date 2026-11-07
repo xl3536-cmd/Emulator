@@ -1,0 +1,5 @@
+{
+  "id": "minutes-suffix",
+  "input": "30m",
+  "expect_seconds": 1800.0
+}

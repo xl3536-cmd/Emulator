@@ -1,0 +1,76 @@
+{
+  "name": "05-measured-expiry",
+  "describes": "A recorded value is good only for the window the emulator gives it. After that Controller gets no-response, never a frozen reading.",
+  "steps": [
+    {
+      "request": {
+        "method": "PUT",
+        "path": "/v1/measured",
+        "role": "emulator",
+        "body": {
+          "row_index": 7,
+          "valid_for_s": 30,
+          "values": {
+            "cm.2.lwt_source": 50.5
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "row_index": 7,
+          "applied": [
+            "cm.2.lwt_source"
+          ],
+          "rejected": []
+        }
+      }
+    },
+    {
+      "advance_s": 29
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/cm/2/read",
+        "role": "controller",
+        "body": {
+          "object_id": "analog-value,36"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "value": 50.5
+        }
+      }
+    },
+    {
+      "advance_s": 2
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/cm/2/read",
+        "role": "controller",
+        "body": {
+          "object_id": "analog-value,36"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": false,
+          "fault": {
+            "kind": "no_response",
+            "key": "cm.2.lwt_source",
+            "reason": "expired",
+            "rule": null
+          }
+        }
+      }
+    }
+  ]
+}

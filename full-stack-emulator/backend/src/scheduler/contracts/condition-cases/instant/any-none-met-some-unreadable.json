@@ -1,0 +1,21 @@
+{
+  "id": "any-none-met-some-unreadable",
+  "why": "under any, unreadable only matters when nothing could be judged",
+  "condition": {
+    "any": [
+      {
+        "sensor": "T1",
+        "above": 50
+      },
+      {
+        "sensor": "T2",
+        "below": 20
+      }
+    ]
+  },
+  "readings": {
+    "T1": null,
+    "T2": 21.0
+  },
+  "expect": "not_met"
+}

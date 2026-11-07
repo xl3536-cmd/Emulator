@@ -1,0 +1,5 @@
+{
+  "id": "compound-is-refused",
+  "input": "1h30m",
+  "expect": "error"
+}

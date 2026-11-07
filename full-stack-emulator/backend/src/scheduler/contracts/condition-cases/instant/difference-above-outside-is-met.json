@@ -1,0 +1,20 @@
+{
+  "id": "difference-above-outside-is-met",
+  "why": "",
+  "condition": {
+    "all": [
+      {
+        "sensors": [
+          "T1",
+          "T2"
+        ],
+        "difference_above": 10
+      }
+    ]
+  },
+  "readings": {
+    "T1": 60.0,
+    "T2": 45.0
+  },
+  "expect": "met"
+}

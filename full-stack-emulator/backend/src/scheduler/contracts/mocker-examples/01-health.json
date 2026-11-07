@@ -1,0 +1,30 @@
+{
+  "name": "01-health",
+  "describes": "Any caller can ask for the contract version and boot id. Controller and the emulator adapter compare contract before anything else.",
+  "steps": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/v1/health"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "contract": 1,
+          "version": "<any>",
+          "boot_id": "<any>",
+          "families": [
+            "arctic",
+            "climate_master",
+            "cm_circulation"
+          ],
+          "run": {
+            "run_id": null,
+            "started_at": null
+          }
+        }
+      }
+    }
+  ]
+}

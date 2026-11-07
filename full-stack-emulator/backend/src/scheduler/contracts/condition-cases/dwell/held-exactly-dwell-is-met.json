@@ -1,0 +1,28 @@
+{
+  "id": "held-exactly-dwell-is-met",
+  "why": "held_for >= dwell, inclusive",
+  "condition": {
+    "all": [
+      {
+        "sensor": "T12",
+        "above": 50
+      }
+    ]
+  },
+  "dwell": "60s",
+  "samples": [
+    [
+      0,
+      {
+        "T12": 51
+      }
+    ],
+    [
+      60,
+      {
+        "T12": 51
+      }
+    ]
+  ],
+  "expect_met_at": 60
+}

@@ -1,0 +1,5 @@
+{
+  "id": "blank-is-refused",
+  "input": "",
+  "expect": "error"
+}

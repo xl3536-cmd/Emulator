@@ -1,0 +1,21 @@
+{
+  "id": "all-unreadable-wins-over-not-met",
+  "why": "under all, any unreadable comparison makes the whole condition unreadable",
+  "condition": {
+    "all": [
+      {
+        "sensor": "T1",
+        "above": 50
+      },
+      {
+        "sensor": "T2",
+        "below": 20
+      }
+    ]
+  },
+  "readings": {
+    "T1": null,
+    "T2": 21.0
+  },
+  "expect": "unreadable"
+}

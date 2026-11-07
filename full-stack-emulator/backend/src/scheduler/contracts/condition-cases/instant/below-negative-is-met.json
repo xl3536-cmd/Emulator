@@ -1,0 +1,16 @@
+{
+  "id": "below-negative-is-met",
+  "why": "negative thresholds work the same way",
+  "condition": {
+    "all": [
+      {
+        "sensor": "T3",
+        "below": -5
+      }
+    ]
+  },
+  "readings": {
+    "T3": -5.1
+  },
+  "expect": "met"
+}

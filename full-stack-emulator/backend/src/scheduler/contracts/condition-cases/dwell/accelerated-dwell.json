@@ -1,0 +1,34 @@
+{
+  "id": "accelerated-dwell",
+  "why": "x60 copy of a 90 s dwell sampled every second",
+  "condition": {
+    "all": [
+      {
+        "sensor": "T12",
+        "above": 50
+      }
+    ]
+  },
+  "dwell": "1.5s",
+  "samples": [
+    [
+      0,
+      {
+        "T12": 51
+      }
+    ],
+    [
+      1,
+      {
+        "T12": 51
+      }
+    ],
+    [
+      2,
+      {
+        "T12": 51
+      }
+    ]
+  ],
+  "expect_met_at": 2
+}

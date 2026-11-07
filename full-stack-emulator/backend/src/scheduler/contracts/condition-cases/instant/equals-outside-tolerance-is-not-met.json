@@ -1,0 +1,17 @@
+{
+  "id": "equals-outside-tolerance-is-not-met",
+  "why": "",
+  "condition": {
+    "all": [
+      {
+        "sensor": "T7",
+        "equals": 45,
+        "tolerance": 0.5
+      }
+    ]
+  },
+  "readings": {
+    "T7": 45.6
+  },
+  "expect": "not_met"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "difference-one-sensor-unreadable",
+  "why": "",
+  "condition": {
+    "all": [
+      {
+        "sensors": [
+          "T5",
+          "T6"
+        ],
+        "difference_below": 0.5
+      }
+    ]
+  },
+  "readings": {
+    "T5": null,
+    "T6": 40.0
+  },
+  "expect": "unreadable"
+}

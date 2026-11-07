@@ -1,0 +1,5 @@
+{
+  "id": "long-suffix-with-space",
+  "input": "2 hrs",
+  "expect_seconds": 7200.0
+}

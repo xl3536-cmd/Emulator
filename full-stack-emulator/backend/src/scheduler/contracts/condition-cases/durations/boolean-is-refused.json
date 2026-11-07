@@ -1,0 +1,5 @@
+{
+  "id": "boolean-is-refused",
+  "input": true,
+  "expect": "error"
+}

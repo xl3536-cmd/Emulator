@@ -1,0 +1,17 @@
+{
+  "id": "equals-at-tolerance-is-met",
+  "why": "equals is inclusive: |45.5 - 45| <= 0.5",
+  "condition": {
+    "all": [
+      {
+        "sensor": "T7",
+        "equals": 45,
+        "tolerance": 0.5
+      }
+    ]
+  },
+  "readings": {
+    "T7": 45.5
+  },
+  "expect": "met"
+}

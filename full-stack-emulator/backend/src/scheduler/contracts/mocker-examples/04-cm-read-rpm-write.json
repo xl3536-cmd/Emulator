@@ -1,0 +1,144 @@
+{
+  "name": "04-cm-read-rpm-write",
+  "describes": "BACnet presentValue by object id. Binary objects travel as 'active'/'inactive'. A multi-point read keeps good slots when one object fails.",
+  "steps": [
+    {
+      "request": {
+        "method": "PUT",
+        "path": "/v1/measured",
+        "role": "emulator",
+        "body": {
+          "row_index": 0,
+          "valid_for_s": 30,
+          "values": {
+            "cm.1.lwt_load": 44.2
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "applied": [
+            "cm.1.lwt_load"
+          ],
+          "rejected": []
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/cm/1/write",
+        "role": "controller",
+        "body": {
+          "object_id": "binary-value,7",
+          "value": "active",
+          "priority": 1
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "seq": 1
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/cm/1/read",
+        "role": "controller",
+        "body": {
+          "object_id": "binary-value,7",
+          "property": "presentValue"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "value": "active",
+          "type": "binary"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/cm/1/rpm",
+        "role": "controller",
+        "body": {
+          "object_ids": [
+            "analog-value,34",
+            "analog-value,36",
+            "analog-value,99"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "results": [
+            {
+              "object_id": "analog-value,34",
+              "value": 44.2,
+              "type": "analog"
+            },
+            {
+              "object_id": "analog-value,36",
+              "error": "no_response",
+              "reason": "never set",
+              "rule": null
+            },
+            {
+              "object_id": "analog-value,99",
+              "error": "protocol_error",
+              "reason": "unknown-object",
+              "rule": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/cm/1/write",
+        "role": "controller",
+        "body": {
+          "object_id": "analog-value,3",
+          "value": 45.0,
+          "priority": 1
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "seq": 2
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/cm/1/read",
+        "role": "controller",
+        "body": {
+          "object_id": "analog-value,1"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "value": 45.0,
+          "type": "analog"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "name": "08-faults",
+  "describes": "A test rule makes a point misbehave. Faults come back as 200 with a fault body naming the rule.",
+  "steps": [
+    {
+      "request": {
+        "method": "PUT",
+        "path": "/v1/measured",
+        "role": "emulator",
+        "body": {
+          "valid_for_s": 600,
+          "values": {
+            "cm.1.lwt_load": 44.2
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/faults",
+        "role": "test",
+        "body": {
+          "match": {
+            "key": "cm.1.lwt_*",
+            "op": "read"
+          },
+          "kind": "timeout",
+          "params": {
+            "hold_s": 3
+          },
+          "times": 1
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "rule": {
+            "id": 1,
+            "kind": "timeout",
+            "hits": 0,
+            "hits_left": 1,
+            "live": true
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/cm/1/read",
+        "role": "controller",
+        "body": {
+          "object_id": "analog-value,34"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": false,
+          "fault": {
+            "kind": "timeout",
+            "key": "cm.1.lwt_load",
+            "reason": "injected",
+            "rule": 1
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/cm/1/read",
+        "role": "controller",
+        "body": {
+          "object_id": "analog-value,34"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "value": 44.2
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/faults",
+        "role": "test",
+        "body": {
+          "match": {
+            "key": "cm.1.lwt_load",
+            "op": "read"
+          },
+          "kind": "value",
+          "params": {
+            "value": -40
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/cm/1/read",
+        "role": "controller",
+        "body": {
+          "object_id": "analog-value,34"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "value": -40.0
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "DELETE",
+        "path": "/v1/faults",
+        "role": "test"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "cleared": 2
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "blank-string-is-unreadable",
+  "why": "a blank CSV cell",
+  "condition": {
+    "all": [
+      {
+        "sensor": "T12",
+        "above": 50
+      }
+    ]
+  },
+  "readings": {
+    "T12": ""
+  },
+  "expect": "unreadable"
+}

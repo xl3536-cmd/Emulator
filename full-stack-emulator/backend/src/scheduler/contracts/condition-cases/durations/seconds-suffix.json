@@ -1,0 +1,5 @@
+{
+  "id": "seconds-suffix",
+  "input": "90s",
+  "expect_seconds": 90.0
+}

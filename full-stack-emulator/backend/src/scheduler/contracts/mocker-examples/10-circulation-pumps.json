@@ -1,0 +1,123 @@
+{
+  "name": "10-circulation-pumps",
+  "describes": "HVRELAY coils at slave 5. FC 5 writes, FC 1 reads back. A coil reads as no answer until Controller first writes it. R3 (coil 2) is CM1 source.",
+  "steps": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/cm/circulation/5/read",
+        "role": "controller",
+        "body": {
+          "coil": 2,
+          "functioncode": 1
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": false,
+          "fault": {
+            "kind": "no_response",
+            "key": "cm_circulation.1.source_pump",
+            "reason": "never written",
+            "rule": null
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/cm/circulation/5/write",
+        "role": "controller",
+        "body": {
+          "coil": 2,
+          "state": 1,
+          "functioncode": 5
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "seq": 1
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/cm/circulation/5/read",
+        "role": "controller",
+        "body": {
+          "coil": 2,
+          "functioncode": 1
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "state": 1
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/cm/circulation/5/read",
+        "role": "controller",
+        "body": {
+          "coil": 2,
+          "functioncode": 2
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": false,
+          "fault": {
+            "kind": "protocol_error",
+            "key": "cm_circulation.1.source_pump",
+            "reason": "<any>",
+            "rule": null
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/v1/writes",
+        "role": "emulator",
+        "query": {
+          "since": "0"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "gap": false,
+          "writes": [
+            {
+              "seq": 1,
+              "t_wall": "<any>",
+              "t_mono": "<any>",
+              "run_id": null,
+              "family": "cm_circulation",
+              "device_id": 1,
+              "key": "cm_circulation.1.source_pump",
+              "point": "source_pump",
+              "value": true,
+              "raw": 1,
+              "priority": null,
+              "delivered": true,
+              "fault": null
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

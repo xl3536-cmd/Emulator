@@ -1,0 +1,103 @@
+{
+  "name": "02-handshake",
+  "describes": "Controller sends the registers (with signedness) and objects it expects at startup. Any family not 'ok' must be treated as unavailable by Controller.",
+  "steps": [
+    {
+      "request": {
+        "method": "PUT",
+        "path": "/v1/session",
+        "role": "controller",
+        "body": {
+          "contract": 1,
+          "expects": {
+            "arctic": [
+              [
+                2102,
+                false
+              ],
+              [
+                2110,
+                true
+              ]
+            ],
+            "climate_master": [
+              [
+                "lwt_load",
+                "analog-value,34"
+              ],
+              [
+                "mc_switch",
+                "binary-value,7"
+              ]
+            ]
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "families": {
+            "arctic": "ok",
+            "climate_master": "ok"
+          },
+          "mismatches": []
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "path": "/v1/session",
+        "role": "controller",
+        "body": {
+          "contract": 1,
+          "expects": {
+            "arctic": [
+              [
+                2110,
+                false
+              ]
+            ]
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "families": {
+            "arctic": "mismatch"
+          },
+          "mismatches": [
+            {
+              "family": "arctic",
+              "register": 2110,
+              "controller": "signed=False",
+              "mocker": "signed=True"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "path": "/v1/session",
+        "role": "controller",
+        "body": {
+          "contract": 2,
+          "expects": {}
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "ok": false,
+          "error": "contract",
+          "contract": 1
+        }
+      }
+    }
+  ]
+}

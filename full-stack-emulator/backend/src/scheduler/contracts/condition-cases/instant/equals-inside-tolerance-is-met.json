@@ -1,0 +1,17 @@
+{
+  "id": "equals-inside-tolerance-is-met",
+  "why": "",
+  "condition": {
+    "all": [
+      {
+        "sensor": "T7",
+        "equals": 45,
+        "tolerance": 0.5
+      }
+    ]
+  },
+  "readings": {
+    "T7": 45.4
+  },
+  "expect": "met"
+}

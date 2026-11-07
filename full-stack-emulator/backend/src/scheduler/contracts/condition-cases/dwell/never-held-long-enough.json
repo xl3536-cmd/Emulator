@@ -1,0 +1,34 @@
+{
+  "id": "never-held-long-enough",
+  "why": "",
+  "condition": {
+    "all": [
+      {
+        "sensor": "T12",
+        "above": 50
+      }
+    ]
+  },
+  "dwell": "90s",
+  "samples": [
+    [
+      0,
+      {
+        "T12": 51
+      }
+    ],
+    [
+      60,
+      {
+        "T12": 49
+      }
+    ],
+    [
+      120,
+      {
+        "T12": 51
+      }
+    ]
+  ],
+  "expect_met_at": null
+}

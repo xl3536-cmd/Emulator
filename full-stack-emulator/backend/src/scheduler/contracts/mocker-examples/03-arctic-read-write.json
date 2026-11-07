@@ -1,0 +1,164 @@
+{
+  "name": "03-arctic-read-write",
+  "describes": "Modbus as raw 16-bit words. Arctic temperatures are whole degrees C on the wire (Controller reads them at decimals=1 and multiplies by 10). Writes are decoded with the mocker's table.",
+  "steps": [
+    {
+      "request": {
+        "method": "PUT",
+        "path": "/v1/measured",
+        "role": "emulator",
+        "body": {
+          "row_index": 0,
+          "valid_for_s": 30,
+          "values": {
+            "arctic.1.outlet_water_temp": 41,
+            "arctic.1.outdoor_ambient_temp": -5,
+            "arctic.1.compressor_on": true
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "row_index": 0,
+          "applied": [
+            "arctic.1.outlet_water_temp",
+            "arctic.1.outdoor_ambient_temp",
+            "arctic.1.compressor_on"
+          ],
+          "rejected": []
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/arctic/1/read",
+        "role": "controller",
+        "body": {
+          "register": 2102,
+          "functioncode": 3
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "raw": 41
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/arctic/1/read",
+        "role": "controller",
+        "body": {
+          "register": 2110,
+          "functioncode": 3
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "raw": 65531
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/arctic/1/read",
+        "role": "controller",
+        "body": {
+          "register": 2135,
+          "functioncode": 3
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "raw": 4
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/arctic/1/write",
+        "role": "controller",
+        "body": {
+          "register": 2000,
+          "raw": 1,
+          "functioncode": 6
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "seq": 1
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/arctic/1/read",
+        "role": "controller",
+        "body": {
+          "register": 2000,
+          "functioncode": 3
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "raw": 1
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/arctic/1/write",
+        "role": "controller",
+        "body": {
+          "register": 2001,
+          "raw": 3,
+          "functioncode": 6
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": false,
+          "fault": {
+            "kind": "protocol_error",
+            "key": "arctic.1.working_mode",
+            "reason": "illegal-data-value",
+            "rule": null
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/v1/arctic/esp32/1/status",
+        "role": "controller"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "text": "{\"mode\": null, \"rssi\": null}"
+        }
+      }
+    }
+  ]
+}

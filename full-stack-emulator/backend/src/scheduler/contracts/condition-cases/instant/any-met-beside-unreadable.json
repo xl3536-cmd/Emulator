@@ -1,0 +1,21 @@
+{
+  "id": "any-met-beside-unreadable",
+  "why": "under any, one met comparison is enough",
+  "condition": {
+    "any": [
+      {
+        "sensor": "T1",
+        "above": 50
+      },
+      {
+        "sensor": "T2",
+        "below": 20
+      }
+    ]
+  },
+  "readings": {
+    "T1": null,
+    "T2": 19.0
+  },
+  "expect": "met"
+}
